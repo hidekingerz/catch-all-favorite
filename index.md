@@ -63,6 +63,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-11-30](/content/catchup/chrome-blog/20261130)
 - [Chrome for Developers キャッチアップ: 2026-11-24](/content/catchup/chrome-blog/20261124)
 - [Chrome for Developers キャッチアップ: 2026-11-22](/content/catchup/chrome-blog/20261122)
 - [Chrome for Developers キャッチアップ: 2026-11-21](/content/catchup/chrome-blog/20261121)
@@ -137,6 +138,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-11-30](/content/catchup/claude-code/20261130)
 - [Claude Code キャッチアップ: 2026-11-25](/content/catchup/claude-code/20261125)
 - [Claude Code キャッチアップ: 2026-11-23](/content/catchup/claude-code/20261123)
 - [Claude Code キャッチアップ: 2026-11-20](/content/catchup/claude-code/20261120)
@@ -231,6 +233,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### iOS & iPadOS リリースノート
 
+- [iOS & iPadOS リリースノート キャッチアップ: 2026-11-30](/content/catchup/ios-release-notes/20261130)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-27](/content/catchup/ios-release-notes/20261127)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-03](/content/catchup/ios-release-notes/20261103)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-10-19](/content/catchup/ios-release-notes/20261019)
