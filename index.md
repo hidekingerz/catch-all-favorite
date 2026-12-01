@@ -105,6 +105,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Google Search Central
 
+- [Google 検索セントラル ブログ キャッチアップ: 2026-12-01](/content/catchup/google-search-blog/20261201)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-11-16](/content/catchup/google-search-blog/20261116)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-11-11](/content/catchup/google-search-blog/20261111)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-11-04](/content/catchup/google-search-blog/20261104)
