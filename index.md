@@ -28,6 +28,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### This Week in React
 
+- [This Week in React 2026-12-02](/content/catchup/twir/20261202)
 - [This Week in React 2026-11-25](/content/catchup/twir/20261125)
 - [This Week in React 2026-11-18](/content/catchup/twir/20261118)
 - [This Week in React 2026-11-11](/content/catchup/twir/20261111)
@@ -63,6 +64,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-12-02](/content/catchup/chrome-blog/20261202)
 - [Chrome for Developers キャッチアップ: 2026-11-30](/content/catchup/chrome-blog/20261130)
 - [Chrome for Developers キャッチアップ: 2026-11-24](/content/catchup/chrome-blog/20261124)
 - [Chrome for Developers キャッチアップ: 2026-11-22](/content/catchup/chrome-blog/20261122)
@@ -139,6 +141,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-02](/content/catchup/claude-code/20261202)
 - [Claude Code キャッチアップ: 2026-11-30](/content/catchup/claude-code/20261130)
 - [Claude Code キャッチアップ: 2026-11-25](/content/catchup/claude-code/20261125)
 - [Claude Code キャッチアップ: 2026-11-23](/content/catchup/claude-code/20261123)
@@ -320,6 +323,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Android リリースノート
 
+- [Android リリースノート キャッチアップ: 2026-12-02](/content/catchup/android-release-notes/20261202)
 - [Android リリースノート キャッチアップ: 2026-09-12](/content/catchup/android-release-notes/20260912)
 - [Android リリースノート キャッチアップ: 2026-09-06](/content/catchup/android-release-notes/20260906)
 - [Android リリースノート キャッチアップ: 2026-08-29](/content/catchup/android-release-notes/20260829)
