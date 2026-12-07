@@ -143,6 +143,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-07](/content/catchup/claude-code/20261207)
 - [Claude Code キャッチアップ: 2026-12-06](/content/catchup/claude-code/20261206)
 - [Claude Code キャッチアップ: 2026-12-03](/content/catchup/claude-code/20261203)
 - [Claude Code キャッチアップ: 2026-12-02](/content/catchup/claude-code/20261202)
@@ -241,6 +242,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### iOS & iPadOS リリースノート
 
+- [iOS & iPadOS リリースノート キャッチアップ: 2026-12-07](/content/catchup/ios-release-notes/20261207)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-30](/content/catchup/ios-release-notes/20261130)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-27](/content/catchup/ios-release-notes/20261127)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-03](/content/catchup/ios-release-notes/20261103)
@@ -341,6 +343,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Android Security Bulletin
 
+- [Android Security Bulletin キャッチアップ: 2026-12-07](/content/catchup/android-security-bulletin/20261207)
 - [Android Security Bulletin キャッチアップ: 2026-11-02](/content/catchup/android-security-bulletin/20261102)
 - [Android Security Bulletin キャッチアップ: 2026-10-05](/content/catchup/android-security-bulletin/20261005)
 - [Android Security Bulletin キャッチアップ: 2026-09-08](/content/catchup/android-security-bulletin/20260908)
