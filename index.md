@@ -64,6 +64,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-12-08](/content/catchup/chrome-blog/20261208)
 - [Chrome for Developers キャッチアップ: 2026-12-03](/content/catchup/chrome-blog/20261203)
 - [Chrome for Developers キャッチアップ: 2026-12-02](/content/catchup/chrome-blog/20261202)
 - [Chrome for Developers キャッチアップ: 2026-11-30](/content/catchup/chrome-blog/20261130)
@@ -143,6 +144,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-08](/content/catchup/claude-code/20261208)
 - [Claude Code キャッチアップ: 2026-12-07](/content/catchup/claude-code/20261207)
 - [Claude Code キャッチアップ: 2026-12-06](/content/catchup/claude-code/20261206)
 - [Claude Code キャッチアップ: 2026-12-03](/content/catchup/claude-code/20261203)
@@ -289,6 +291,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple Developer News
 
+- [Apple Developer News キャッチアップ: 2026-12-08](/content/catchup/apple-news/20261208)
 - [Apple Developer News キャッチアップ: 2026-12-03](/content/catchup/apple-news/20261203)
 - [Apple Developer News キャッチアップ: 2026-11-18](/content/catchup/apple-news/20261118)
 - [Apple Developer News キャッチアップ: 2026-11-16](/content/catchup/apple-news/20261116)
