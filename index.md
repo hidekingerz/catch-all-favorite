@@ -28,6 +28,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### This Week in React
 
+- [This Week in React 2026-12-09](/content/catchup/twir/20261209)
 - [This Week in React 2026-12-02](/content/catchup/twir/20261202)
 - [This Week in React 2026-11-25](/content/catchup/twir/20261125)
 - [This Week in React 2026-11-18](/content/catchup/twir/20261118)
@@ -109,6 +110,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Google Search Central
 
+- [Google 検索セントラル ブログ キャッチアップ: 2026-12-09](/content/catchup/google-search-blog/20261209)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-12-01](/content/catchup/google-search-blog/20261201)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-11-16](/content/catchup/google-search-blog/20261116)
 - [Google 検索セントラル ブログ キャッチアップ: 2026-11-11](/content/catchup/google-search-blog/20261111)
@@ -144,6 +146,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-09](/content/catchup/claude-code/20261209)
 - [Claude Code キャッチアップ: 2026-12-08](/content/catchup/claude-code/20261208)
 - [Claude Code キャッチアップ: 2026-12-07](/content/catchup/claude-code/20261207)
 - [Claude Code キャッチアップ: 2026-12-06](/content/catchup/claude-code/20261206)
@@ -356,6 +359,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Google Play
 
+- [Google Play 最新情報 キャッチアップ: 2026-12-09](/content/catchup/google-play-news/20261209)
 - [Google Play 最新情報 キャッチアップ: 2026-10-29](/content/catchup/google-play-news/20261029)
 - [Google Play 最新情報 キャッチアップ: 2026-08-19](/content/catchup/google-play-news/20260819)
 - [Google Play 最新情報 キャッチアップ: 2026-08-10](/content/catchup/google-play-news/20260810)
