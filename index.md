@@ -146,6 +146,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-10](/content/catchup/claude-code/20261210)
 - [Claude Code キャッチアップ: 2026-12-09](/content/catchup/claude-code/20261209)
 - [Claude Code キャッチアップ: 2026-12-08](/content/catchup/claude-code/20261208)
 - [Claude Code キャッチアップ: 2026-12-07](/content/catchup/claude-code/20261207)
