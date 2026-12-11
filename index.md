@@ -65,6 +65,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-12-11](/content/catchup/chrome-blog/20261211)
 - [Chrome for Developers キャッチアップ: 2026-12-08](/content/catchup/chrome-blog/20261208)
 - [Chrome for Developers キャッチアップ: 2026-12-03](/content/catchup/chrome-blog/20261203)
 - [Chrome for Developers キャッチアップ: 2026-12-02](/content/catchup/chrome-blog/20261202)
@@ -274,6 +275,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple セキュリティリリース
 
+- [Apple セキュリティリリース キャッチアップ: 2026-12-11](/content/catchup/apple-security-releases/20261211)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-03](/content/catchup/apple-security-releases/20261203)
 - [Apple セキュリティリリース キャッチアップ: 2026-11-19](/content/catchup/apple-security-releases/20261119)
 - [Apple セキュリティリリース キャッチアップ: 2026-11-16](/content/catchup/apple-security-releases/20261116)
