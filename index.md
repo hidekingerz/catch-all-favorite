@@ -132,6 +132,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Firefox
 
+- [Firefox リリースノート キャッチアップ: 2026-12-12](/content/catchup/firefox/20261212)
 - [Firefox リリースノート キャッチアップ: 2026-12-06](/content/catchup/firefox/20261206)
 - [Firefox リリースノート キャッチアップ: 2026-11-27](/content/catchup/firefox/20261127)
 - [Firefox リリースノート キャッチアップ: 2026-11-21](/content/catchup/firefox/20261121)
@@ -147,6 +148,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-12](/content/catchup/claude-code/20261212)
 - [Claude Code キャッチアップ: 2026-12-10](/content/catchup/claude-code/20261210)
 - [Claude Code キャッチアップ: 2026-12-09](/content/catchup/claude-code/20261209)
 - [Claude Code キャッチアップ: 2026-12-08](/content/catchup/claude-code/20261208)
