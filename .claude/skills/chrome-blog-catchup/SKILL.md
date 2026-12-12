@@ -21,8 +21,12 @@ Chrome for Developers ブログ（https://developer.chrome.com/blog）の新着�
 
 **ブログ一覧ページ `https://developer.chrome.com/blog` から記事一覧を取得してはいけない。** このページは記事一覧をクライアントサイド（JavaScript）でレンダリングするため、`WebFetch` が取得する静的HTMLにはナビゲーションしか含まれず、記事を取得できない。一覧ページから記事を拾おうとすると時間を浪費する。
 
-**記事一覧の取得はWebSearch + バージョンURLプローブを主経路とする（ステップ1）。**
-RSSフィードはステップ2で補足確認するが、2026-10-07 以降 stale が続いており（`lastBuildDate: Wed, 07 Oct 2026` のまま 2026-11-30 時点で約8週間更新なし、代替 URL も同様）、現状は事実上不使用。フィードが回復した場合（`lastBuildDate` が2週間以内に戻った場合）はステップ2でRSSを有効活用する。
+**記事一覧の取得はWebSearch + バージョンURLプローブ + llms.txt 補足を主経路とする（ステップ1）。順序: (b) WebSearch → (a) バージョンプローブ → (c) llms.txt 補足 → (d) 公開日取得。**
+RSSフィードはステップ2で補足確認するが、2026-10-07 以降 stale が続いており（`lastBuildDate: Wed, 07 Oct 2026` のまま 2026-12-12 時点で約10週間更新なし、代替 URL も同様）、現状は事実上不使用。フィードが回復した場合（`lastBuildDate` が2週間以内に戻った場合）はステップ2でRSSを有効活用する。
+
+**補足: ドキュメントインデックス（`/blog/llms.txt`）**  
+`https://developer.chrome.com/blog/llms.txt` はブログの全記事 slug と `.md.txt` URL の一覧（アルファベット順）。RSSに代わる安定したインデックスとして利用できる。ただし **新着 `new-in-chrome-N`（N≥155）や `chrome-N-beta`（N≥160）はインデックスに未掲載** のことがあるため、バージョン系記事はステップ1(a)のプローブが必須。llms.txt は非バージョン系の editorial 記事（CSS Wrapped・CyberAgent 事例 など）の発見に特に有効。  
+各 `.md.txt` の先頭付近に `Published: <Month Day, Year>` 行があり、これで公開日を直接取得できる（HTMLパースより確実）。`curl -sL https://developer.chrome.com/blog/<slug>.md.txt | grep "^Published:"` で取得する。
 
 - フィード内のリンクは `?hl=en` 付きで返ってくることがあるが、各記事は `?hl=ja` に差し替えると日本語版にアクセスできる。**記事に記録するURL・本文を取得するURLは `?hl=ja` に統一する。**
 
@@ -30,7 +34,7 @@ RSSフィードはステップ2で補足確認するが、2026-10-07 以降 stal
 
 共通ルール（`../_shared/catchup-common.md`）に加えて、このスキル固有のルール:
 
-1. **一覧ページ（`/blog`）を記事取得に使わない。** 記事一覧はWebSearch + バージョンURLプローブ（ステップ1）で取得し、ステップ2でRSSフィードを補足確認する
+1. **一覧ページ（`/blog`）を記事取得に使わない。** 記事一覧はWebSearch + バージョンURLプローブ + llms.txt 補足（ステップ1）で取得し、ステップ2でRSSフィードを補足確認する
 2. **記録するURLは `?hl=ja` に統一する**
 
 ## 実行手順
@@ -41,14 +45,14 @@ RSSフィードはステップ2で補足確認するが、2026-10-07 以降 stal
 
 **(b) WebSearch での探索（先に実施）**: WebSearch が利用可能なら「site:developer.chrome.com/blog 直近1か月」または「developer.chrome.com/blog <直近月名> 2026」を検索し、見つかった記事URL（`developer.chrome.com/blog/` 配下のもののみ採用。他ドメインは使わない）を候補に加える。バージョン別記事だけでなくポリシー更新・機能紹介など非定型の記事もカバーできる。
 
-**(a) 定番シリーズ記事のバージョン探索（WebSearch の補完として実施）**: Chrome はリリースサイクルに沿って定番記事が出る。既存のキャッチアップファイルから最後に把握した Chrome バージョン N を起点に、N〜N+3 について以下のURLを curl で確認する（HTTP 200 かつ canonical URL がそのスラッグを含むタイトルが取れれば記事が存在する）。Chrome のリリースサイクルは約 2 週間なので、30 日分の範囲を探索する。**現在の起点: Chrome 159（`chrome-159-beta` が 2026-11-13 収録済み、`new-in-devtools-december-2026` が 2026-11-17 収録済み）。次回以降は 159 を含む範囲（159〜162）で探索すること（2026-11-30 更新）**:
+**(a) 定番シリーズ記事のバージョン探索（WebSearch の補完として実施）**: Chrome はリリースサイクルに沿って定番記事が出る。既存のキャッチアップファイルから最後に把握した Chrome バージョン N を起点に、N〜N+4 について以下のURLを curl で確認する（HTTP 200 かつ canonical URL がそのスラッグを含むタイトルが取れれば記事が存在する）。Chrome のリリースサイクルは約 2 週間なので、30〜60 日分の範囲を探索する。**現在の起点: Chrome 160（`new-in-chrome-159` が既存キャッチアップ未収録だった恐れがあるため 160 以降を探索。2026-12-12 時点で `new-in-chrome-155`〜`new-in-chrome-162` と `chrome-160-beta`〜`chrome-164-beta` が存在確認済み）。次回以降は最後に収録したバージョンを含む範囲（例: 最終収録が 162 なら 162〜166）で探索すること（2026-12-12 更新）**:
 
 > **DevTools 記事について**: `new-in-devtools-N`（バージョン番号スラッグ）は `/docs/devtools/release-notes` へのソフト404リダイレクトになっており、記事としては存在しない（実績: 152〜155 等）。DevTools 記事は **月名スラッグ**（例: `new-in-devtools-october-2026`、`new-in-devtools-november-2026`）で公開されており、バージョンプローブでは検出できない。これらは **ステップ1(b) の WebSearch** で `site:developer.chrome.com/blog <月名> <年>` を検索することでカバーされる。
 
 > **WebGPU 記事について**: WebGPU の "What's New" 記事は `new-in-webgpu-N`（単一バージョン）ではなく、**2バージョンを統合した `new-in-webgpu-N-(N+1)` 形式**（例: `new-in-webgpu-153-154`）で公開される。このため下記ループに `new-in-webgpu-$v-$((v+1))` を含めており、v=N のときに `new-in-webgpu-N-(N+1)` が自動的にプローブ対象になる（2026-09-18 追加）。
 
 ```bash
-for v in 159 160 161 162; do  # 例: chrome-159-beta が記録済みの場合
+for v in 160 161 162 163 164; do  # 例: 最後に収録したバージョンを起点に N〜N+4 を探索
   for slug in "new-in-chrome-$v" "chrome-$v-beta" "new-in-devtools-$v" "new-in-webgpu-$v-$((v+1))"; do
     code=$(curl -sL -o /tmp/cb-probe.html -w '%{http_code}' "https://developer.chrome.com/blog/$slug")
     # ソフト404チェック: canonical URL がこのスラッグを含まない場合はリダイレクト扱いで除外
@@ -61,7 +65,18 @@ for v in 159 160 161 162; do  # 例: chrome-159-beta が記録済みの場合
 done
 ```
 
-**(c) 公開日の取得**: 見つけた記事の公開日は、記事ページ本文中の `Published: <Month Day, Year>` 表記から取得する（例: `Published: June 30, 2026`）。ページに公開日が見つからない場合は公開日を「不明」とし、推測で書かない。
+**(c) llms.txt による editorial 記事の補足探索**: バージョン系以外の記事（CSSWrapped・DevTools 月次・事例紹介 など）は WebSearch では見落とす場合がある。`/blog/llms.txt` からキーワード検索で補足する:
+
+```bash
+# キーワード（例: css-wrapped・devtools・cyberagent・agentic など）を含む slug を探す
+curl -s "https://developer.chrome.com/blog/llms.txt" | grep -i "<キーワード>"
+# slug が見つかったら .md.txt で公開日を確認する
+curl -sL "https://developer.chrome.com/blog/<slug>.md.txt" | grep "^Published:"
+```
+
+**注意**: `llms.txt` には `new-in-chrome-N`（N≥155）や `chrome-N-beta`（N≥160）が未掲載のため、バージョン系はこのステップで発見できない。バージョン系はステップ1(a)で補う。
+
+**(d) 公開日の取得**: 見つけた記事の公開日は、`.md.txt` の `Published: <Month Day, Year>` 行（`curl -sL https://developer.chrome.com/blog/<slug>.md.txt | grep "^Published:"` で取得）から得るのが確実。`.md.txt` に `Published:` がない場合は、記事ページ本文中の表記を確認する。いずれにも見つからない場合は公開日を「不明」とし、推測で書かない。
 
 ステップ1で新着が見つからなければ「新しい記事はありませんでした」と報告する。
 
@@ -73,7 +88,7 @@ done
   - フィード内のリンクは `?hl=en` 付きで返ってくることがあるが、**記事に記録するURL・本文を取得するURLは `?hl=ja` に統一する。**
 - **`lastBuildDate` が2週間以上前**であればフィードは stale のため無視してステップ3へ進む（現状は常にこちら）。
 
-> **フィード状況（2026-11-30 時点）**: 2026-10-07 以降 stale（約8週間更新なし）。`/blog/feed.xml`・`/feed.xml` も同一内容で stale のため、現状このステップはスキップしてよい。
+> **フィード状況（2026-12-12 時点）**: 2026-10-07 以降 stale（約10週間更新なし）。`/blog/feed.xml`・`/feed.xml` も同一内容で stale のため、現状このステップはスキップしてよい。
 
 ### 3. 重複チェック（新着記事の特定）
 
@@ -140,11 +155,13 @@ Chrome for Developers ブログは不定期更新（概ね週数本）なので�
 | 失敗 | 対処 |
 |------|------|
 | `/blog` 一覧ページを取得して記事が取れない | 一覧ページはJSレンダリング。WebSearch + プローブ（ステップ1）を使う |
-| **RSSフィードが古いまま「新着なし」と判定** | ステップ1（WebSearch + プローブ）が主経路。フィードはステップ2で補足確認するが、2026-10-07 以降 stale（2026-11-30 時点で約8週間更新なし）のため現状はスキップしてよい |
+| **RSSフィードが古いまま「新着なし」と判定** | ステップ1（WebSearch + プローブ + llms.txt）が主経路。フィードはステップ2で補足確認するが、2026-10-07 以降 stale（2026-12-12 時点で約10週間更新なし）のため現状はスキップしてよい |
 | フィードURLを推測して404 | `https://developer.chrome.com/static/blog/feed.xml` を使う。推測しない |
 | 記事URLが `?hl=en` のまま | `?hl=ja` に差し替えて統一する |
-| **代替フィード URL を試す** | `/blog/feed.xml`・`/feed.xml` も存在するが、いずれも `feed.xml` と同一内容で stale（2026-11-30 確認）。代替 URL の探索は不要 |
+| **代替フィード URL を試す** | `/blog/feed.xml`・`/feed.xml` も存在するが、いずれも `feed.xml` と同一内容で stale（2026-12-12 確認）。代替 URL の探索は不要 |
 | **`chrome-N-beta` 記録済みでもそのバージョンの安定版記事（`new-in-chrome-N`・`new-in-devtools-N`）を見逃す** | beta 記事と安定版記事は別スラッグ。beta が記録済みであっても安定版のプローブ範囲に N を含めること |
+| **`llms.txt` に `new-in-chrome-N`（N≥155）が載っていない** | `llms.txt` のインデックスは最新バージョン記事の掲載に遅延がある。バージョン系記事はステップ1(a)のプローブで発見する必要がある。llms.txt は editorial 記事（CSS Wrapped・DevTools 月次 など）の発見に使う |
+| **記事の公開日を HTML パースで取得できない** | 記事ページは JS レンダリングのため HTML から日付を取れないことがある。代わりに `curl -sL https://developer.chrome.com/blog/<slug>.md.txt | grep "^Published:"` で `.md.txt` から取得する（ステップ1(d)） |
 | **`new-in-devtools-N` が HTTP 200 でも記事なし** | `/docs/devtools/release-notes` へのソフト404リダイレクト（実績: 152〜155）。canonical URL がスラッグを含まなければ除外する（プローブの canonical チェック参照）。DevTools 記事は月名スラッグ（`new-in-devtools-october-2026` 等）で公開されるため、WebSearch ステップ(b) で探索する |
 | sitemap から記事を探そうとして失敗 | `sitemap_*_of_*.xml` は 500 を返すことがある。ステップ1の方法を使う |
 | **WebGPU 記事が `new-in-webgpu-N` では 404 になる** | WebGPU 記事は2バージョン統合slug（`new-in-webgpu-N-(N+1)`）で公開される（例: `new-in-webgpu-153-154`）。プローブループに `new-in-webgpu-$v-$((v+1))` を含めること（2026-09-18 追加） |
