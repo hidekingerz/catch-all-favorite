@@ -253,6 +253,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### iOS & iPadOS リリースノート
 
+- [iOS & iPadOS リリースノート キャッチアップ: 2026-12-15](/content/catchup/ios-release-notes/20261215)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-12-07](/content/catchup/ios-release-notes/20261207)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-30](/content/catchup/ios-release-notes/20261130)
 - [iOS & iPadOS リリースノート キャッチアップ: 2026-11-27](/content/catchup/ios-release-notes/20261127)
@@ -279,6 +280,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple セキュリティリリース
 
+- [Apple セキュリティリリース キャッチアップ: 2026-12-15](/content/catchup/apple-security-releases/20261215)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-11](/content/catchup/apple-security-releases/20261211)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-03](/content/catchup/apple-security-releases/20261203)
 - [Apple セキュリティリリース キャッチアップ: 2026-11-19](/content/catchup/apple-security-releases/20261119)
@@ -301,6 +303,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple Developer News
 
+- [Apple Developer News キャッチアップ: 2026-12-15](/content/catchup/apple-news/20261215)
 - [Apple Developer News キャッチアップ: 2026-12-14](/content/catchup/apple-news/20261214)
 - [Apple Developer News キャッチアップ: 2026-12-08](/content/catchup/apple-news/20261208)
 - [Apple Developer News キャッチアップ: 2026-12-03](/content/catchup/apple-news/20261203)
