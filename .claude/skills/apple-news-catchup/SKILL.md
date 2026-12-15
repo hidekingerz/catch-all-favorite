@@ -31,15 +31,17 @@ https://developer.apple.com/news/rss/news.rss
 
 このフィードには各記事の **タイトル・URL・公開日（pubDate）・説明** が構造化された形（RSS）で含まれている。
 
-- フィード内のリンクは英語版（`https://developer.apple.com/news/?id=XXXX`）で返ってくる。各記事は **パスに `/jp/` を挿入**（`https://developer.apple.com/jp/news/?id=XXXX`）すると日本語版にアクセスできる。**記事に記録するURL・本文を取得するURLは `/jp/news/` の日本語版に統一する。**
-- 推測で別のフィードURLを作らない（`/jp/news/rss/...` などは存在しない場合がある）。フィードURLは英語の `https://developer.apple.com/news/rss/news.rss` を使い、記事URLだけ `/jp/` に差し替える。
+- フィード内のリンクは英語版で返ってくる。記事URLには **2種類の形式** が混在する:
+  - **`?id=` 形式** (`https://developer.apple.com/news/?id=XXXX`): パスに `/jp/` を挿入した日本語版 (`https://developer.apple.com/jp/news/?id=XXXX`) が存在する。**記録するURL・本文を取得するURLは `/jp/news/?id=XXXX` の日本語版に統一する。**
+  - **スラッグ形式** (`https://developer.apple.com/news/<slug>`): `/jp/` を挿入した `https://developer.apple.com/jp/news/<slug>` は **404 になる**。**`/jp/` を挿入せず、RSS に記載された英語版URLをそのまま記録する。**（URLは推測しない共通ルールにも合致）
+- 推測で別のフィードURLを作らない（`/jp/news/rss/...` などは存在しない場合がある）。フィードURLは英語の `https://developer.apple.com/news/rss/news.rss` を使う。
 
 ### Step 1b: 英語版一覧ページ直接取得（RSSが非200の場合のフォールバック）
 
 RSSフィードが HTTP 500 など非200を返した場合は、**英語版ニュース一覧ページ `https://developer.apple.com/news/` を `WebFetch` で直接取得する**。このページは静的HTMLで記事一覧（タイトル・`?id=XXXX`・日付）を配信しており、WebFetch で記事リストを取得できる。
 
 - **注意**: 日本語版 `https://developer.apple.com/jp/news/` はクライアントサイドJSレンダリングのため記事一覧を十分に取得できない場合がある。英語版 `https://developer.apple.com/news/` を使う。
-- 一覧から `?id=XXXX` を含む記事URLを抽出し、記録するURLは `/jp/` を挿入した日本語版（`https://developer.apple.com/jp/news/?id=XXXX`）に統一する。
+- 一覧から `?id=XXXX` を含む記事URLを抽出し、記録するURLは `/jp/` を挿入した日本語版（`https://developer.apple.com/jp/news/?id=XXXX`）に統一する（Step 1b ではスラッグ形式URLは通常出現しないが、出現した場合は英語版URLをそのまま使う）。
 - WebFetch の結果が記事を 0 件返した場合はStep 1c に進む。
 
 ### Step 1c: WebSearch 最終フォールバック（Step 1a・1b がいずれも失敗した場合のみ）
@@ -61,7 +63,9 @@ WebSearch: site:developer.apple.com/news <YYYY>
 共通ルール（`../_shared/catchup-common.md`）に加えて、このスキル固有のルール:
 
 1. **日本語版一覧ページ（`/jp/news/`）を記事一覧取得に使わない。** JSレンダリングのため記事を十分に取得できない場合がある。代わりに RSSフィード（Step 1a）、英語版一覧ページ（Step 1b）、WebSearch（Step 1c）の順で試みる
-2. **記録するURLはパスに `/jp/` を挿入した日本語版（`/jp/news/?id=XXXX`）に統一する**
+2. **記録するURLはURL形式に応じて使い分ける**:
+   - `?id=XXXX` 形式 → パスに `/jp/` を挿入した日本語版（`/jp/news/?id=XXXX`）を使う
+   - スラッグ形式（`/news/<slug>`）→ `/jp/` 版が 404 になるため **英語版URLをそのまま記録する**
 3. **Step 1b（英語版一覧ページ）と Step 1c（WebSearch）は RSS が非200の場合のみ使う**（RSSが正常なら常に RSS を優先）
 4. **WebSearch（Step 1c）で取得した URL は必ず実在確認する**（各記事をフェッチして内容が取れたものだけを採用）
 
@@ -81,14 +85,16 @@ RSSフィードが HTTP 500 などの非200ステータスを返した場合は�
 ls content/catchup/apple-news/*.md 2>/dev/null
 ```
 
-フィードの記事のうち、既存ファイルにまだ含まれていない記事（記事ID `?id=XXXX` が未掲載のもの）を「新着記事」とする。
+フィードの記事のうち、既存ファイルにまだ含まれていない記事を「新着記事」とする。重複チェックのキーは **記事URL全体**（正規化後のURL）を使う。`?id=` 形式なら `/jp/news/?id=XXXX` のURL、スラッグ形式なら英語版URL `https://developer.apple.com/news/<slug>` が一致するものを既掲載とみなす。
 
 - 新着記事が1件もない場合は、ファイルを作成せず「新しい記事はありませんでした」と報告して終了する
 - 既存ファイルが1つもない場合（初回）は、フィード上の記事をすべて新着として扱う
 
 ### 3. 各記事の要約作成
 
-新着記事それぞれについて、`/jp/news/` 付きの日本語版記事URLを取得し、本文に基づいて日本語で2〜3行の要約を作成する。
+新着記事それぞれについて、記事URLから本文を取得し、日本語で2〜3行の要約を作成する。URLの形式によって取得先が異なる:
+- **`?id=` 形式** → `/jp/news/?id=XXXX` の日本語版URLからフェッチする
+- **スラッグ形式** → 英語版URL `https://developer.apple.com/news/<slug>` からフェッチする（`/jp/` 版は 404 のため使わない）
 
 - フィードの説明文だけでは要約として不十分な場合があるため、記事本文を取得して要約する
 - **`/jp/news/?id=XXXX` が単一記事本文ではなくニュース一覧（複数記事タイトルの羅列）を返した場合は、英語版 `https://developer.apple.com/news/?id=XXXX` にフォールバックして記事本文を取得する。** これはApple Developerサイトのサーバーサイド日本語ページがWebFetchに対してJSレンダリング結果の代わりに英語indexを返す既知の問題への対処。
@@ -123,7 +129,7 @@ title: "Apple Developer News キャッチアップ: YYYY-MM-DD"
 ## 記事一覧
 
 ### [記事タイトル]
-- **URL**: [記事の /jp/news/ 日本語版URL]
+- **URL**: [記事URL（`?id=`形式は `/jp/news/?id=XXXX`、スラッグ形式は英語版URL）]
 - **公開日**: YYYY-MM-DD
 - **要約**: [2〜3行で日本語要約]
 
@@ -142,7 +148,8 @@ Apple Developer News は不定期更新（概ね週数本、WWDC 前後は集中
 |------|------|
 | `/jp/news/` 日本語版一覧ページを取得して記事が取れない | 日本語版一覧ページはJSレンダリング。RSSフィード `news/rss/news.rss`（Step 1a）または英語版一覧ページ `https://developer.apple.com/news/`（Step 1b）を使う |
 | フィードURLを推測して404 | `https://developer.apple.com/news/rss/news.rss` を使う。推測しない |
-| 記事URLが英語版（`/news/?id=`）のまま | パスに `/jp/` を挿入して `/jp/news/?id=` に統一する |
+| `?id=` 形式の記事URLが英語版（`/news/?id=`）のまま | パスに `/jp/` を挿入して `/jp/news/?id=` に統一する |
+| スラッグ形式URL（`/news/<slug>`）に `/jp/` を挿入して 404 になる | スラッグ形式は `/jp/` 版が存在しない。英語版URL `https://developer.apple.com/news/<slug>` をそのまま記録する |
 | RSSフィードが HTTP 500 を返す | Apple 側 CDN 障害の可能性。英語版一覧ページ（Step 1b: `https://developer.apple.com/news/`）に切り替える。英語版一覧ページも失敗した場合のみ WebSearch（Step 1c）を使う |
 | WebSearch が存在しない記事URLを返す | Step 1c では取得した URL を必ず `/jp/news/?id=XXXX` でフェッチして実在確認する。本文が取れなかった URL は採用しない |
 | `/jp/news/?id=XXXX` が単一記事ではなくニュース一覧（index）を返す | Apple側がWebFetchに対して英語indexをフォールバック返却する既知問題。英語版 `https://developer.apple.com/news/?id=XXXX` に切り替えて記事本文を取得する。英語版も失敗した場合はRSSの `title`/`description` を一次ソースとして要約を作成する |
