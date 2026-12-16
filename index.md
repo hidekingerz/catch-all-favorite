@@ -28,6 +28,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### This Week in React
 
+- [This Week in React 2026-12-16](/content/catchup/twir/20261216)
 - [This Week in React 2026-12-09](/content/catchup/twir/20261209)
 - [This Week in React 2026-12-02](/content/catchup/twir/20261202)
 - [This Week in React 2026-11-25](/content/catchup/twir/20261125)
@@ -65,6 +66,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-12-16](/content/catchup/chrome-blog/20261216)
 - [Chrome for Developers キャッチアップ: 2026-12-14](/content/catchup/chrome-blog/20261214)
 - [Chrome for Developers キャッチアップ: 2026-12-11](/content/catchup/chrome-blog/20261211)
 - [Chrome for Developers キャッチアップ: 2026-12-08](/content/catchup/chrome-blog/20261208)
@@ -149,6 +151,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-16](/content/catchup/claude-code/20261216)
 - [Claude Code キャッチアップ: 2026-12-14](/content/catchup/claude-code/20261214)
 - [Claude Code キャッチアップ: 2026-12-12](/content/catchup/claude-code/20261212)
 - [Claude Code キャッチアップ: 2026-12-10](/content/catchup/claude-code/20261210)
