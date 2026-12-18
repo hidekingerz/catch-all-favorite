@@ -152,6 +152,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-18](/content/catchup/claude-code/20261218)
 - [Claude Code キャッチアップ: 2026-12-17](/content/catchup/claude-code/20261217)
 - [Claude Code キャッチアップ: 2026-12-16](/content/catchup/claude-code/20261216)
 - [Claude Code キャッチアップ: 2026-12-14](/content/catchup/claude-code/20261214)
@@ -308,6 +309,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple Developer News
 
+- [Apple Developer News キャッチアップ: 2026-12-18](/content/catchup/apple-news/20261218)
 - [Apple Developer News キャッチアップ: 2026-12-15](/content/catchup/apple-news/20261215)
 - [Apple Developer News キャッチアップ: 2026-12-14](/content/catchup/apple-news/20261214)
 - [Apple Developer News キャッチアップ: 2026-12-08](/content/catchup/apple-news/20261208)
