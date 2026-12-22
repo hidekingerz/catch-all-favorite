@@ -153,6 +153,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Claude Code
 
+- [Claude Code キャッチアップ: 2026-12-22](/content/catchup/claude-code/20261222)
 - [Claude Code キャッチアップ: 2026-12-21](/content/catchup/claude-code/20261221)
 - [Claude Code キャッチアップ: 2026-12-18](/content/catchup/claude-code/20261218)
 - [Claude Code キャッチアップ: 2026-12-17](/content/catchup/claude-code/20261217)
@@ -288,6 +289,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple セキュリティリリース
 
+- [Apple セキュリティリリース キャッチアップ: 2026-12-22](/content/catchup/apple-security-releases/20261222)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-15](/content/catchup/apple-security-releases/20261215)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-11](/content/catchup/apple-security-releases/20261211)
 - [Apple セキュリティリリース キャッチアップ: 2026-12-03](/content/catchup/apple-security-releases/20261203)
