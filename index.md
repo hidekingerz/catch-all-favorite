@@ -313,6 +313,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Apple Developer News
 
+- [Apple Developer News キャッチアップ: 2026-12-23](/content/catchup/apple-news/20261223)
 - [Apple Developer News キャッチアップ: 2026-12-18](/content/catchup/apple-news/20261218)
 - [Apple Developer News キャッチアップ: 2026-12-15](/content/catchup/apple-news/20261215)
 - [Apple Developer News キャッチアップ: 2026-12-14](/content/catchup/apple-news/20261214)
