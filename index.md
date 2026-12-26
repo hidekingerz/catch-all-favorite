@@ -137,6 +137,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Firefox
 
+- [Firefox リリースノート キャッチアップ: 2026-12-26](/content/catchup/firefox/20261226)
 - [Firefox リリースノート キャッチアップ: 2026-12-12](/content/catchup/firefox/20261212)
 - [Firefox リリースノート キャッチアップ: 2026-12-06](/content/catchup/firefox/20261206)
 - [Firefox リリースノート キャッチアップ: 2026-11-27](/content/catchup/firefox/20261127)
