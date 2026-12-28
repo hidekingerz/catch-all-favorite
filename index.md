@@ -9,6 +9,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### JSer.info
 
+- [JSer.info #784 キャッチアップ: 2026-12-28のJS](/content/catchup/jser-info/20261228)
 - [JSer.info #783 キャッチアップ: 2026-11-28のJS](/content/catchup/jser-info/20261128)
 - [JSer.info #782 キャッチアップ: 2026-11-09のJS](/content/catchup/jser-info/20261109)
 - [JSer.info #781 キャッチアップ: 2026-10-16のJS](/content/catchup/jser-info/20261016)
@@ -66,6 +67,7 @@ description: 毎週の情報のキャッチアップ情報を管理するサイ�
 
 #### Chrome for Developers
 
+- [Chrome for Developers キャッチアップ: 2026-12-28](/content/catchup/chrome-blog/20261228)
 - [Chrome for Developers キャッチアップ: 2026-12-21](/content/catchup/chrome-blog/20261221)
 - [Chrome for Developers キャッチアップ: 2026-12-17](/content/catchup/chrome-blog/20261217)
 - [Chrome for Developers キャッチアップ: 2026-12-16](/content/catchup/chrome-blog/20261216)
